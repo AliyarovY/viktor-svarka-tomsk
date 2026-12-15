@@ -1,7 +1,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ENDPOINT = '/api/leads';
+  const GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxOwgLpE_wQ4gLxHBfXfVsWdPzD9qu_su3BJvM89XWh_IwFkbdFqchZB3vQDRVArmVvSg/exec';
+  const ENDPOINT = location.hostname.endsWith('localhost') ? '/api/leads' : GOOGLE_SCRIPT;
   const fine = () => matchMedia('(pointer:fine)').matches;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const flash = (el) => {
@@ -13,6 +14,7 @@
   const SK = {
     naves: {
       name: 'Навес',
+      ask: 'Размер',
       sizes: ['На одну машину', 'На две машины', 'Над крыльцом или входом'],
       any: 'Другой размер, нужен замер',
       t: ['M120 290V150', 'M440 290V150', 'M90 150H470', 'M90 150L280 92L470 150'],
@@ -21,6 +23,7 @@
     },
     besedka: {
       name: 'Беседка',
+      ask: 'Размер',
       sizes: ['3 × 3 м', '3 × 4 м', '4 × 6 м'],
       any: 'Другой размер, пока не знаю',
       t: ['M150 290V150', 'M410 290V150', 'M116 150H444', 'M116 150L280 76L444 150', 'M140 290H420'],
@@ -29,6 +32,7 @@
     },
     garazh: {
       name: 'Гараж',
+      ask: 'Размер',
       sizes: ['На одну машину', 'На две машины', 'Хозблок, сарай'],
       any: 'Другой размер, нужен замер',
       t: ['M130 290V134', 'M430 290V114', 'M108 136L452 112', 'M130 290H430'],
@@ -37,6 +41,7 @@
     },
     zabor: {
       name: 'Забор, ворота',
+      ask: 'Что нужно',
       sizes: ['Забор до 30 м', 'Забор длиннее 30 м', 'Только ворота или калитка'],
       any: 'Нужен замер',
       t: ['M70 290V130', 'M210 290V130', 'M350 290V130', 'M490 290V130'],
@@ -45,6 +50,7 @@
     },
     estakada: {
       name: 'Эстакада',
+      ask: 'Назначение',
       sizes: ['Для легковой', 'Для грузовой', 'Погрузочная'],
       any: 'Расскажу по телефону',
       t: ['M50 290L160 180H400L510 290', 'M160 180V290', 'M240 180V290', 'M320 180V290', 'M400 180V290'],
@@ -53,6 +59,7 @@
     },
     pandus: {
       name: 'Пандус',
+      ask: 'Куда',
       sizes: ['К крыльцу дома', 'К подъезду, магазину', 'Для техники, склада'],
       any: 'Расскажу по телефону',
       t: ['M70 290L390 190H470', 'M390 190V290', 'M470 190V290', 'M110 207L350 132H470'],
@@ -62,6 +69,7 @@
     },
     lestnica: {
       name: 'Лестница',
+      ask: 'Что нужно',
       sizes: ['Крыльцо', 'Лестница на второй этаж', 'Перила, ограждение'],
       any: 'Расскажу по телефону',
       t: ['M120 290V262H168V234H216V206H264V178H312V150H440', 'M440 150V290', 'M120 182L312 70H440'],
@@ -71,6 +79,7 @@
     },
     mangal: {
       name: 'Мангал',
+      ask: 'Что нужно',
       sizes: ['Мангал', 'Мангальная зона', 'Печь под казан'],
       any: 'Расскажу по телефону',
       t: ['M170 176H390V220H170Z', 'M186 220L166 290', 'M374 220L394 290', 'M130 84Q280 22 430 84'],
@@ -79,6 +88,7 @@
     },
     drugoe: {
       name: 'Другое',
+      ask: 'Что нужно',
       sizes: ['Каркас, ферма', 'Решётки, двери', 'Мебель из металла', 'Мелкая сварка, ремонт'],
       any: 'Расскажу по телефону',
       t: ['M140 290V140H360V290', 'M140 290H360'],
@@ -157,8 +167,9 @@
   const send = async (data) => {
     const r = await fetch(ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+      // text/plain: с application/json браузер сначала шлёт OPTIONS, на который Google Script не отвечает
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ project: 'viktor', ...data }),
     });
     if (!r.ok) throw new Error('http ' + r.status);
     const j = await r.json();
@@ -264,6 +275,7 @@
 
   const calc = $('#calc');
   let pickKind = () => {};
+  let liked = null;
   if (calc) {
     const svg = $('#sketch');
     const sheet = $('.sheet', calc);
@@ -277,6 +289,11 @@
     const stSize = $('#st-size');
     const radios = $$('input[name=service]', calc);
     const state = { key: null, size: null };
+    const details = () => ({
+      [state.key ? SK[state.key].ask : 'Размер']: state.sizeLabel,
+      'Понравилась работа': liked,
+      'Форма': 'Эскиз и расчёт',
+    });
     let timer = null;
 
     const paint = (animate) => {
@@ -337,11 +354,12 @@
       const phone = checkPhone(tel);
       if (!phone) return;
       const btn = $('button[type=submit]', calc);
-      const service = state.key ? [SK[state.key].name, state.sizeLabel].filter(Boolean).join(', ') : '';
+      const service = state.key ? SK[state.key].name : '';
       fail.hidden = true;
       busy(btn, true);
       try {
-        await send({ phone: pretty(phone), name: '', service, company: $('[name=company]', calc).value });
+        await send({ phone: pretty(phone), name: '', service, extra: details(), company: $('[name=company]', calc).value });
+        liked = null;
         $('[data-phone]', done).textContent = pretty(phone);
         form.hidden = true;
         done.hidden = false;
@@ -380,7 +398,10 @@
     return true;
   };
   $$('[data-ask]').forEach((a) => a.addEventListener('click', (e) => { if (toForm()) e.preventDefault(); }));
-  $$('[data-calc]').forEach((a) => a.addEventListener('click', (e) => { if (toForm(a.dataset.calc)) e.preventDefault(); }));
+  $$('[data-calc]').forEach((a) => a.addEventListener('click', (e) => {
+    liked = a.closest('#raboty') ? a.textContent.trim() : null;
+    if (toForm(a.dataset.calc)) e.preventDefault();
+  }));
 
   const cb = $('#callback');
   if (cb) {
@@ -395,7 +416,7 @@
       fail.hidden = true;
       busy(btn, true);
       try {
-        await send({ phone: pretty(phone), name: '', service: '', company: $('[name=company]', cb).value });
+        await send({ phone: pretty(phone), name: '', service: '', extra: { 'Форма': 'Жду звонка' }, company: $('[name=company]', cb).value });
         cb.innerHTML = '<div class="done"><h3 tabindex="-1">Заявка у нас</h3><p>Виктор или Сергей перезвонит на <b class="num"></b>.</p></div>';
         $('b', cb).textContent = pretty(phone);
         $('h3', cb).focus({ preventScroll: true });
