@@ -282,7 +282,7 @@
     const paint = (animate) => {
       const key = state.key || 'naves';
       svg.innerHTML = sketchMarkup(key, state.size || 'размер');
-      stType.textContent = state.key ? SK[key].name : 'выберите, что варим';
+      stType.textContent = state.key ? SK[key].name : 'выберите вид';
       stSize.textContent = state.size || 'по замеру';
       clearTimeout(timer);
       svg.classList.remove('is-draw');
