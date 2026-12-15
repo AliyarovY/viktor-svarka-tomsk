@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сварочные работы в Томске — Виктор и Сергей</title>
+<meta name="description" content="Виктор и Сергей, сварщики из Томска с опытом больше 10 лет. Навесы, беседки, гаражи, заборы, эстакады, пандусы. Сварка — от 3 000 ₽. Рейтинг 4,8 на Авито.">
+<meta name="theme-color" content="#E9E6DF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Нас зовут Виктор и Сергей. Мы варим металл.">
+<meta property="og:description" content="Сварщики из Томска: навесы, беседки, гаражи, заборы, эстакады, пандусы. Опишите, что сварить, и мы перезвоним.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/russo-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/scada-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<meta property="og:image" content="img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Виктор и Сергей — сварочные работы в Томске","description":"Навесы, беседки, гаражи, заборы, эстакады, пандусы. Изготовление, сварка, монтаж металлоконструкций.","address":{"@type":"PostalAddress","streetAddress":"пр. Мира, 8/2","addressLocality":"Томск","addressCountry":"RU"},"areaServed":"Томск","openingHours":"Mo-Su 08:00-19:00","priceRange":"от 1 500 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"18"}}</script>
+</head>
+<body id="top">
+
+<div class="stripe"></div>
+<div class="frame"><div class="truss"></div></div>
+
+<header class="top">
+  <div class="frame posts">
+    <div class="wrap top__in">
+      <a class="brand" href="#top">Виктор <span>и</span> Сергей</a>
+      <nav class="nav" aria-label="Что варим">
+        <a href="#raboty" data-tab="navesy">Навесы</a>
+        <a href="#raboty" data-tab="besedki">Беседки</a>
+        <a href="#raboty" data-tab="garazhi">Гаражи</a>
+        <a href="#raboty" data-tab="zabory">Заборы</a>
+      </nav>
+      <span class="city">Томск</span>
+      <a class="btn btn--sm" href="#zayavka" data-ask>Описать, что сварить</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="frame posts">
+    <div class="wrap hero__grid">
+      <div class="hero__head">
+        <h1>Нас зовут<br>Виктор и Сергей.<br><span>Мы варим металл.</span></h1>
+        <p class="hero__lead">Сварщики из Томска с опытом больше 10 лет. Берёмся и за небольшие конструкции, и за масштабные проекты, делаем в срок.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" id="hero-cta" href="#zayavka" data-ask>Описать, что сварить</a>
+          <a class="rate" href="#otzyvy"><b class="num">4,8 на Авито</b><span>18 отзывов</span></a>
+        </div>
+      </div>
+      <div class="hero__shots">
+        <a class="ph ph--main" href="#raboty" data-tab="besedki"><img src="img/h-main-s.webp" srcset="img/h-main-s.webp 800w, img/h-main.webp 1200w" sizes="(max-width:860px) 92vw, 36vw" width="800" height="548" alt="Мангальная беседка с кованым декором, сварена в цеху" fetchpriority="high"></a>
+        <a class="ph" href="#raboty" data-tab="navesy"><img src="img/h-naves.webp" width="740" height="635" alt="Готовый навес под металлочерепицей у кирпичного дома"></a>
+        <a class="ph" href="#raboty" data-tab="lestnicy"><img src="img/l1-s.webp" srcset="img/l1-s.webp 800w, img/l1.webp 1280w" sizes="(max-width:860px) 45vw, 18vw" width="800" height="450" alt="Крыльцо на металлическом каркасе с перилами"></a>
+      </div>
+      <div class="hero__foot">
+        <div class="kinds">
+          <a href="#zayavka" data-calc="naves">навесы</a>
+          <a href="#zayavka" data-calc="besedka">беседки</a>
+          <a href="#zayavka" data-calc="garazh">гаражи</a>
+          <a href="#zayavka" data-calc="zabor">заборы</a>
+          <a href="#zayavka" data-calc="estakada">эстакады</a>
+          <a href="#zayavka" data-calc="pandus">пандусы</a>
+        </div>
+        <p class="motto">Качественно, недорого, быстро.</p>
+        <p class="hero__price">Сварка металлоконструкций — от 3 000 <span class="rub">₽</span>, изготовление и монтаж — от 5 000 <span class="rub">₽</span></p>
+      </div>
+    </div>
+    <div class="beam"></div>
+  </div>
+</section>
+
+<section class="order" id="zayavka">
+  <div class="frame wrap">
+    <div class="head">
+      <h2>Опишите, что сварить</h2>
+      <p>Два нажатия и телефон. Перезвоним, обсудим детали и посчитаем.</p>
+    </div>
+    <form class="calc" id="calc" action="/api/leads" method="post" novalidate>
+      <div class="calc__form">
+        <fieldset class="step">
+          <legend><i>1</i>Что варим</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="service" value="Навес" data-key="naves"><span class="pick__i" data-icon="naves"></span><span class="pick__t">Навес</span></label>
+            <label class="pick"><input type="radio" name="service" value="Беседка" data-key="besedka"><span class="pick__i" data-icon="besedka"></span><span class="pick__t">Беседка</span></label>
+            <label class="pick"><input type="radio" name="service" value="Гараж" data-key="garazh"><span class="pick__i" data-icon="garazh"></span><span class="pick__t">Гараж</span></label>
+            <label class="pick"><input type="radio" name="service" value="Забор, ворота" data-key="zabor"><span class="pick__i" data-icon="zabor"></span><span class="pick__t">Забор, ворота</span></label>
+            <label class="pick"><input type="radio" name="service" value="Эстакада" data-key="estakada"><span class="pick__i" data-icon="estakada"></span><span class="pick__t">Эстакада</span></label>
+            <label class="pick"><input type="radio" name="service" value="Пандус" data-key="pandus"><span class="pick__i" data-icon="pandus"></span><span class="pick__t">Пандус</span></label>
+            <label class="pick"><input type="radio" name="service" value="Лестница" data-key="lestnica"><span class="pick__i" data-icon="lestnica"></span><span class="pick__t">Лестница</span></label>
+            <label class="pick"><input type="radio" name="service" value="Мангал" data-key="mangal"><span class="pick__i" data-icon="mangal"></span><span class="pick__t">Мангал</span></label>
+            <label class="pick"><input type="radio" name="service" value="Другое" data-key="drugoe"><span class="pick__i" data-icon="drugoe"></span><span class="pick__t">Другое</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="step step--size" id="calc-size" hidden>
+          <legend><i>2</i>Размер</legend>
+          <div class="chips" id="calc-sizes"></div>
+        </fieldset>
+        <div class="step">
+          <label class="step__l" for="calc-tel"><i id="calc-tel-n">2</i>Телефон</label>
+          <div class="send">
+            <input class="tel num" id="calc-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" aria-describedby="calc-err" required>
+            <button class="btn btn--hot btn--lg" type="submit">Получить расчёт</button>
+          </div>
+          <p class="err" id="calc-err" role="alert"></p>
+          <p class="fail" hidden role="alert">Заявка не отправилась. Проверьте интернет и нажмите ещё раз или <a href="https://www.avito.ru/user/aa5cb7fc16380b30506282688954fda0/profile" target="_blank" rel="noopener">напишите нам на Авито</a>.</p>
+          <p class="note">На связи ежедневно с 08:00 до 19:00, без выходных. Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки данных</a>.</p>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div class="calc__done" id="calc-done" hidden>
+        <h3 tabindex="-1">Заявка у Виктора и Сергея</h3>
+        <p>Перезвоним на <b class="num" data-phone></b>. На связи ежедневно с 08:00 до 19:00, без выходных.</p>
+        <button class="btn btn--sm" type="button" id="calc-again">Описать ещё одну задачу</button>
+      </div>
+      <div class="sheet">
+        <svg class="sketch" id="sketch" viewBox="0 0 560 360" role="img" aria-label="Эскиз конструкции">
+          <path class="sk-g" d="M24 290H536"/>
+          <path class="sk-t" d="M120 290V150"/><path class="sk-t" d="M440 290V150"/><path class="sk-t" d="M90 150H470"/><path class="sk-t" d="M90 150L280 92L470 150"/>
+          <path class="sk-s" d="M150 150V132M215 150V112M280 150V92M345 150V112M410 150V132M150 132L215 150M215 112L280 150M280 150L345 112M345 150L410 132"/>
+          <path class="sk-d" d="M120 310V330M440 310V330M120 320H440M114 326l12-12M434 326l12-12"/>
+          <text class="sk-dt" x="280" y="350" text-anchor="middle">размер</text>
+        </svg>
+        <dl class="stamp">
+          <div><dt>Эскиз</dt><dd id="st-type">выберите, что варим</dd></div>
+          <div><dt>Размер</dt><dd id="st-size">по замеру</dd></div>
+          <div><dt>Город</dt><dd>Томск</dd></div>
+        </dl>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="works" id="raboty">
+  <div class="frame wrap">
+    <div class="head">
+      <h2>Работы</h2>
+      <p>Снято на объектах в Томске, Кандинке и Богашёве. Нажмите на фото, чтобы рассмотреть.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Виды работ">
+        <button class="tab" type="button" role="tab" data-tab="navesy" aria-selected="true">Навесы</button>
+        <button class="tab" type="button" role="tab" data-tab="besedki" aria-selected="false">Беседки</button>
+        <button class="tab" type="button" role="tab" data-tab="garazhi" aria-selected="false">Гаражи</button>
+        <button class="tab" type="button" role="tab" data-tab="zabory" aria-selected="false">Заборы и ворота</button>
+        <button class="tab" type="button" role="tab" data-tab="lestnicy" aria-selected="false">Лестницы</button>
+        <button class="tab" type="button" role="tab" data-tab="mangaly" aria-selected="false">Мангалы</button>
+        <button class="tab" type="button" role="tab" data-tab="mebel" aria-selected="false">Мебель</button>
+        <button class="tab" type="button" role="tab" data-tab="karkasy" aria-selected="false">Каркасы</button>
+    </div>
+      <div class="shelf" data-shelf="navesy">
+        <h3 class="shelf__t">Навесы</h3>
+        <div class="strip">
+          <div class="row">
+            <figure class="card" style="--ar:0.584"><button class="shot" type="button" data-full="img/n1.webp"><img src="img/n1-s.webp" width="467" height="800" alt="" loading="lazy"></button><figcaption>Каркас: фермы над проездом</figcaption></figure>
+            <figure class="card" style="--ar:0.596"><button class="shot" type="button" data-full="img/n2.webp"><img src="img/n2-s.webp" width="477" height="800" alt="" loading="lazy"></button><figcaption>Варим фермы на месте</figcaption></figure>
+            <figure class="card" style="--ar:1.413"><button class="shot" type="button" data-full="img/n3.webp"><img src="img/n3-s.webp" width="800" height="566" alt="" loading="lazy"></button><figcaption>Тот же навес готов: металлочерепица, подшив</figcaption></figure>
+            <figure class="card" style="--ar:1.070"><button class="shot" type="button" data-full="img/n4.webp"><img src="img/n4-s.webp" width="800" height="748" alt="" loading="lazy"></button><figcaption>Вид с улицы</figcaption></figure>
+          </div>
+          <div class="row">
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/n5.webp"><img src="img/n5-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Навес из профильной трубы между домом и постройкой</figcaption></figure>
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/n6.webp"><img src="img/n6-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Он же с другой стороны</figcaption></figure>
+            <figure class="card" style="--ar:1.778"><button class="shot" type="button" data-full="img/n7.webp"><img src="img/n7-s.webp" width="800" height="450" alt="" loading="lazy"></button><figcaption>Фермы для большого навеса</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="naves">Хочу такой же навес</a>
+      </div>
+      <div class="shelf" data-shelf="besedki">
+        <h3 class="shelf__t">Беседки</h3>
+        <div class="strip">
+          <div class="row">
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/b2.webp"><img src="img/b2-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Мангальная беседка с кованым декором</figcaption></figure>
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/b1.webp"><img src="img/b1-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Открытая беседка с мангальной зоной, Кандинка</figcaption></figure>
+            <figure class="card" style="--ar:1.434"><button class="shot" type="button" data-full="img/b3.webp"><img src="img/b3-s.webp" width="800" height="558" alt="" loading="lazy"></button><figcaption>Беседка закрытого типа: панорамные окна, терраса</figcaption></figure>
+          </div>
+          <div class="row" style="--w:76%">
+            <figure class="card" style="--ar:1.434"><button class="shot" type="button" data-full="img/b4.webp"><img src="img/b4-s.webp" width="800" height="558" alt="" loading="lazy"></button><figcaption>Она же в работе: обшиваем каркас</figcaption></figure>
+            <figure class="card" style="--ar:1.778"><button class="shot" type="button" data-full="img/b5.webp"><img src="img/b5-s.webp" width="800" height="450" alt="" loading="lazy"></button><figcaption>Беседка из профильной трубы с поликарбонатом</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="besedka">Хочу такую же беседку</a>
+      </div>
+      <div class="shelf" data-shelf="garazhi">
+        <h3 class="shelf__t">Гаражи</h3>
+        <div class="strip">
+          <div class="row" style="--w:80%">
+            <figure class="card" style="--ar:0.797"><button class="shot" type="button" data-full="img/g1.webp"><img src="img/g1-s.webp" width="638" height="800" alt="" loading="lazy"></button><figcaption>Гараж из профлиста</figcaption></figure>
+            <figure class="card" style="--ar:0.797"><button class="shot" type="button" data-full="img/g2.webp"><img src="img/g2-s.webp" width="638" height="800" alt="" loading="lazy"></button><figcaption>Хозблок из профлиста</figcaption></figure>
+            <figure class="card" style="--ar:1.413"><button class="shot" type="button" data-full="img/g3.webp"><img src="img/g3-s.webp" width="800" height="566" alt="" loading="lazy"></button><figcaption>Металлические боксы в цеху</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="garazh">Хочу такой же гараж</a>
+      </div>
+      <div class="shelf" data-shelf="zabory">
+        <h3 class="shelf__t">Заборы и ворота</h3>
+        <div class="strip">
+          <div class="row" style="--w:78%">
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/z1.webp"><img src="img/z1-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Забор с узором и навес, Богашёво</figcaption></figure>
+            <figure class="card" style="--ar:1.724"><button class="shot" type="button" data-full="img/z2.webp"><img src="img/z2-s.webp" width="800" height="464" alt="" loading="lazy"></button><figcaption>Распашные ворота из профлиста</figcaption></figure>
+          </div>
+          <div class="row" style="--w:62%">
+            <figure class="card" style="--ar:1.036"><button class="shot" type="button" data-full="img/z4.webp"><img src="img/z4-s.webp" width="800" height="772" alt="" loading="lazy"></button><figcaption>Ворота с калиткой: каркас с раскосами</figcaption></figure>
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/z3.webp"><img src="img/z3-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Створки ворот на сборке в цеху</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="zabor">Хочу такой же забор</a>
+      </div>
+      <div class="shelf" data-shelf="lestnicy">
+        <h3 class="shelf__t">Лестницы</h3>
+        <div class="strip">
+          <div class="row" style="--w:60%">
+            <figure class="card" style="--ar:1.778"><button class="shot" type="button" data-full="img/l1.webp"><img src="img/l1-s.webp" width="800" height="450" alt="" loading="lazy"></button><figcaption>Крыльцо на металлическом каркасе с перилами</figcaption></figure>
+            <figure class="card" style="--ar:0.562"><button class="shot" type="button" data-full="img/l2.webp"><img src="img/l2-s.webp" width="450" height="800" alt="" loading="lazy"></button><figcaption>Ступени из террасной доски</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="lestnica">Хочу такое же крыльцо</a>
+      </div>
+      <div class="shelf" data-shelf="mangaly">
+        <h3 class="shelf__t">Мангалы</h3>
+        <div class="strip">
+          <div class="row">
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/m1.webp"><img src="img/m1-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Мангальный комплекс: мойка, мангал, печь под казан</figcaption></figure>
+            <figure class="card" style="--ar:1.413"><button class="shot" type="button" data-full="img/m2.webp"><img src="img/m2-s.webp" width="800" height="566" alt="" loading="lazy"></button><figcaption>Мангальная зона в беседку или под навес</figcaption></figure>
+            <figure class="card" style="--ar:1.413"><button class="shot" type="button" data-full="img/m3.webp"><img src="img/m3-s.webp" width="800" height="566" alt="" loading="lazy"></button><figcaption>Жаровня и решётка крупно</figcaption></figure>
+          </div>
+          <div class="row">
+            <figure class="card" style="--ar:1.896"><button class="shot" type="button" data-full="img/m4.webp"><img src="img/m4-s.webp" width="800" height="422" alt="" loading="lazy"></button><figcaption>Она же сбоку: жаровня, столешница, плита под казан</figcaption></figure>
+            <figure class="card" style="--ar:1.778"><button class="shot" type="button" data-full="img/m5.webp"><img src="img/m5-s.webp" width="800" height="450" alt="" loading="lazy"></button><figcaption>Печь с литыми дверцами</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="mangal">Хочу такой же мангал</a>
+      </div>
+      <div class="shelf" data-shelf="mebel">
+        <h3 class="shelf__t">Мебель</h3>
+        <div class="strip">
+          <div class="row" style="--w:86%">
+            <figure class="card" style="--ar:0.797"><button class="shot" type="button" data-full="img/f1.webp"><img src="img/f1-s.webp" width="638" height="800" alt="" loading="lazy"></button><figcaption>Стол со скамьями на цепях</figcaption></figure>
+            <figure class="card" style="--ar:0.797"><button class="shot" type="button" data-full="img/f2.webp"><img src="img/f2-s.webp" width="638" height="800" alt="" loading="lazy"></button><figcaption>Он же сбоку</figcaption></figure>
+            <figure class="card" style="--ar:0.795"><button class="shot" type="button" data-full="img/f3.webp"><img src="img/f3-s.webp" width="636" height="800" alt="" loading="lazy"></button><figcaption>Каркас кровати из профильной трубы</figcaption></figure>
+            <figure class="card" style="--ar:0.795"><button class="shot" type="button" data-full="img/f4.webp"><img src="img/f4-s.webp" width="636" height="800" alt="" loading="lazy"></button><figcaption>Подстолье из прутка</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="drugoe">Хочу такую же мебель</a>
+      </div>
+      <div class="shelf" data-shelf="karkasy">
+        <h3 class="shelf__t">Каркасы</h3>
+        <div class="strip">
+          <div class="row">
+            <figure class="card" style="--ar:1.504"><button class="shot" type="button" data-full="img/k1.webp"><img src="img/k1-s.webp" width="800" height="532" alt="" loading="lazy"></button><figcaption>Каркас из профильной трубы, Томск</figcaption></figure>
+            <figure class="card" style="--ar:0.752"><button class="shot" type="button" data-full="img/k2.webp"><img src="img/k2-s.webp" width="602" height="800" alt="" loading="lazy"></button><figcaption>Каркас из стальных балок в центре города</figcaption></figure>
+            <figure class="card" style="--ar:0.752"><button class="shot" type="button" data-full="img/k3.webp"><img src="img/k3-s.webp" width="602" height="800" alt="" loading="lazy"></button><figcaption>Он же с улицы</figcaption></figure>
+            <figure class="card" style="--ar:0.752"><button class="shot" type="button" data-full="img/k4.webp"><img src="img/k4-s.webp" width="602" height="800" alt="" loading="lazy"></button><figcaption>Балки на опорах</figcaption></figure>
+          </div>
+        </div>
+        <a class="btn shelf__cta" href="#zayavka" data-calc="drugoe">Нужен каркас</a>
+      </div>
+  </div>
+</section>
+
+<section class="price" id="ceny">
+  <div class="frame wrap">
+    <div class="head">
+      <h2>Цены</h2>
+      <p>Сварочные работы — от 1 500 <span class="rub">₽</span>. Стоимость зависит от объёма и сложности: точную сумму называем после осмотра.</p>
+    </div>
+    <ol class="spec">
+        <li><span>Сварка металлоконструкций</span><b class="num">от 3 000 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление металлоконструкций</span><b class="num">от 5 000 <span class="rub">₽</span></b></li>
+        <li><span>Монтаж металлоконструкций</span><b class="num">от 5 000 <span class="rub">₽</span></b></li>
+        <li><span>Демонтаж металлоконструкций</span><b class="num">от 2 500 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление каркасов</span><b class="num">от 2 500 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление пандусов</span><b class="num">2 500 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление решёток, за м²</span><b class="num">от 2 200 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление мангалов</span><b class="num">от 3 500 <span class="rub">₽</span></b></li>
+        <li><span>Ремонт мангалов</span><b class="num">от 1 500 <span class="rub">₽</span></b></li>
+        <li><span>Изготовление подстолья</span><b class="num">от 5 000 <span class="rub">₽</span></b></li>
+        <li><span>Реставрация кованых изделий</span><b class="num">договорная</b></li>
+    </ol>
+    <ul class="perks">
+      <li><b>Скидка 10 %</b>пенсионерам и участникам СВО</li>
+      <li><b>Рассрочка</b>на большие заказы, по договорённости</li>
+      <li><b>Бани под ключ</b>каркасные, с доставкой — от 100 000 <span class="rub">₽</span></li>
+    </ul>
+    <a class="btn btn--lg price__cta" href="#zayavka" data-ask>Описать, что сварить</a>
+  </div>
+</section>
+
+<section class="how" id="kak">
+  <div class="frame wrap">
+    <div class="head">
+      <h2>Как работаем</h2>
+    </div>
+    <ol class="steps">
+        <li><i class="num">1</i><h3>Осмотр</h3><p>Смотрим объект и согласуем объём работ.</p></li>
+        <li><i class="num">2</i><h3>Проект</h3><p>Разрабатываем проект под вашу задачу.</p></li>
+        <li><i class="num">3</i><h3>Материалы</h3><p>Закупаем качественные материалы, по договорённости.</p></li>
+        <li><i class="num">4</i><h3>Сварка и монтаж</h3><p>Изготавливаем, варим и собираем. Доставляем и устанавливаем.</p></li>
+        <li><i class="num">5</i><h3>Сдача</h3><p>Сдаём готовую конструкцию.</p></li>
+    </ol>
+    <ul class="facts">
+      <li>Бригада 2–4 человека</li>
+      <li>Выезд по всему городу</li>
+      <li>Договор, расписка, акт</li>
+      <li>Гарантия на выполненные работы</li>
+      <li>Без выходных</li>
+    </ul>
+  </div>
+</section>
+
+<section class="revs" id="otzyvy">
+  <div class="frame wrap">
+    <div class="head head--row">
+      <h2><span class="num">4,8</span> на Авито</h2>
+      <p>18 отзывов. Ниже восемь из них слово в слово, <a href="https://www.avito.ru/user/aa5cb7fc16380b30506282688954fda0/profile" target="_blank" rel="noopener">остальные в профиле</a>.</p>
+    </div>
+    <ul class="revs__list">
+        <li class="rev"><blockquote>После урагана оторвало дверь ворот, срочно понадобились сварочные работы. При обращении в данную фирму, мою проблему решили за два часа, очень оперативно, что не может не радовать. Очень благодарна. Большое спасибо. Планирую обращаться ещё с ремонтом замка калитки.</blockquote><p class="rev__who"><b>Золотой Ус</b><span>7 апреля 2025 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Была нужна работа по сварке поломанной в одном месте металлоконструкции в диване. Всё сделано быстро на месте за приемлемую цену. А то другие сварщики предлагали вести конструкцию для сварки.</blockquote><p class="rev__who"><b>Юлия Васильевна</b><span>5 сентября 2024 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Спасибо большое Виктору и его ребятам, приехали как было оговорено, сделана все отлично, наконец то мы избавились от решёток на окнах.</blockquote><p class="rev__who"><b>Натали</b><span>5 июля 2025 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Работы выполнена качественно и аккуратно, приехали быстро, все необходимое оборудование было с собой. Оценка 10 из 10.</blockquote><p class="rev__who"><b>Оксана Семчук</b><span>17 марта 2025 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Персональное большое спасибо Виктору! Приехал быстро, всё сделал качественно, быстро и за вменяемые деньги. Всем рекомендую!</blockquote><p class="rev__who"><b>Сергей</b><span>12 сентября 2026 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Работа выполнена профессионально, быстро, качественно. Рекомендую Виктора! Буду обращаться ещё.</blockquote><p class="rev__who"><b>Мария</b><span>28 февраля 2026 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Сварили каркас для стеллажа все выполнено срок и как договаривались</blockquote><p class="rev__who"><b>АКВАЧИСТКА – ТОМСК</b><span>10 августа 2025 · сделка состоялась</span></p></li>
+        <li class="rev"><blockquote>Замечательный мастер своего дела, рекомендую однозначно, быстро качественно всё.</blockquote><p class="rev__who"><b>Анастасия</b><span>21 мая 2026 · сделка состоялась</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="last invert" id="zvonok">
+  <div class="frame wrap last__in">
+    <div class="last__text">
+      <h2>Оставьте телефон — перезвоним</h2>
+      <p>Обсудим задачу, согласуем объём и сроки. На связи ежедневно с 08:00 до 19:00, без выходных.</p>
+    </div>
+    <ul class="last__info">
+      <li><span>Адрес</span>Томск, пр. Мира, 8/2</li>
+      <li><span>Отзывы и объявления</span><a href="https://www.avito.ru/user/aa5cb7fc16380b30506282688954fda0/profile" target="_blank" rel="noopener">профиль на Авито</a></li>
+    </ul>
+    <form class="cb" id="callback" action="/api/leads" method="post" novalidate>
+      <label for="cb-tel">Телефон</label>
+      <input class="tel num" id="cb-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" aria-describedby="cb-err" required>
+      <p class="err" id="cb-err" role="alert"></p>
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--hot btn--lg btn--wide" type="submit">Жду звонка</button>
+      <p class="fail" hidden role="alert">Заявка не отправилась. Проверьте интернет и нажмите ещё раз или <a href="https://www.avito.ru/user/aa5cb7fc16380b30506282688954fda0/profile" target="_blank" rel="noopener">напишите нам на Авито</a>.</p>
+      <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки данных</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot invert">
+  <div class="frame wrap foot__in">
+    <p><b>Виктор и Сергей.</b> Сварочные работы в Томске.</p>
+    <p><a href="privacy.html">Политика обработки данных</a></p>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn btn--hot btn--wide" href="#zayavka" data-ask>Описать, что сварить</a></div>
+
+<dialog class="lb" id="lb" aria-label="Просмотр фото">
+  <img class="lb__img" alt="">
+  <p class="lb__cap"></p>
+  <button class="lb__b lb__x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lb__b lb__p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="lb__b lb__n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
+</dialog>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
