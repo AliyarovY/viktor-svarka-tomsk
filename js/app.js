@@ -114,6 +114,7 @@
     let d = v.replace(/\D/g, '');
     if (d.startsWith('8')) d = '7' + d.slice(1);
     else if (d && !d.startsWith('7')) d = '7' + d;
+    if (d.length > 11 && /^7[78](9|3822)/.test(d)) d = '7' + d.slice(2);
     return d.slice(0, 11);
   };
   const pretty = (d) => {
@@ -132,7 +133,7 @@
   };
   const bindPhone = (input) => {
     const toEnd = () => {
-      if (input.value === '+7 ') requestAnimationFrame(() => input.setSelectionRange(3, 3));
+      requestAnimationFrame(() => { if (input.value === '+7 ') input.setSelectionRange(3, 3); });
     };
     input.addEventListener('input', () => {
       input.value = pretty(digits(unprefix(input.value)));
@@ -168,6 +169,98 @@
     if (on) { btn.dataset.label = btn.textContent; btn.textContent = 'Отправляем…'; }
     else if (btn.dataset.label) btn.textContent = btn.dataset.label;
   };
+
+  const weld = $('#weld');
+  if (weld && !calm) {
+    const bead = $('.bead', weld);
+    const head = weld.closest('.hero__head');
+    let busyWeld = false;
+    const strike = () => {
+      if (busyWeld) return;
+      busyWeld = true;
+      const cv = document.createElement('canvas');
+      cv.className = 'sparks';
+      const box = head.getBoundingClientRect();
+      const r = bead.getBoundingClientRect();
+      const pad = 60;
+      const padL = Math.min(pad, Math.max(0, box.left));
+      const padR = Math.min(pad, Math.max(0, document.documentElement.clientWidth - box.right));
+      const wide = box.width + padL + padR;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = wide * dpr;
+      cv.height = (r.height + 260) * dpr;
+      cv.style.cssText = `left:${-padL}px;top:${r.top - box.top - pad}px;width:${wide}px;height:${r.height + 260}px`;
+      head.append(cv);
+      const g = cv.getContext('2d');
+      g.scale(dpr, dpr);
+      const x = r.left - box.left + r.width / 2 + padL;
+      const START = 380;
+      const RUN = 950;
+      const k = r.height / 90;
+      const parts = [];
+      let t0 = null;
+      let last = 0;
+      weld.classList.add('is-weld');
+      const finish = () => {
+        cv.remove();
+        weld.classList.remove('is-weld');
+        busyWeld = false;
+      };
+      const guard = setTimeout(finish, 3200);
+      const frame = (now) => {
+        if (t0 === null) { t0 = now; last = now; }
+        const t = now - t0;
+        const dt = Math.min(now - last, 40) / 16.7;
+        last = now;
+        g.clearRect(0, 0, cv.width, cv.height);
+        const run = (t - START) / RUN;
+        if (run >= 0 && run <= 1) {
+          const y = pad + r.height * run;
+          for (let i = 0; i < 4; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const v = (2 + Math.random() * 6.5) * k;
+            parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2 * k, life: 1, fade: 0.018 + Math.random() * 0.03, w: 1 + Math.random() * 1.8 });
+          }
+          const rad = (22 + Math.random() * 12) * k;
+          const glow = g.createRadialGradient(x, y, 0, x, y, rad);
+          glow.addColorStop(0, '#fff');
+          glow.addColorStop(0.28, 'rgba(255,255,255,.95)');
+          glow.addColorStop(0.5, 'rgba(111,218,250,.55)');
+          glow.addColorStop(1, 'rgba(13,141,195,0)');
+          g.fillStyle = glow;
+          g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+        }
+        g.lineCap = 'round';
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          const px = p.x;
+          const py = p.y;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 0.24 * k * dt;
+          p.vx *= 0.985;
+          p.life -= p.fade * dt;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          g.strokeStyle = p.life > 0.72 ? '#FFB020' : p.life > 0.4 ? '#F2640C' : '#D9480F';
+          g.globalAlpha = Math.min(1, p.life * 1.6);
+          g.lineWidth = p.w * Math.max(0.7, k);
+          g.beginPath();
+          g.moveTo(px - p.vx * 1.2, py - p.vy * 1.2);
+          g.lineTo(p.x, p.y);
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+        if (run < 1 || parts.length) requestAnimationFrame(frame);
+        else { clearTimeout(guard); finish(); }
+      };
+      requestAnimationFrame(frame);
+    };
+    const first = () => { if (scrollY < innerHeight / 2 && !document.hidden) strike(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(first);
+    else first();
+    weld.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') strike(); });
+    weld.addEventListener('click', strike);
+  }
 
   const calc = $('#calc');
   let pickKind = () => {};
@@ -278,7 +371,7 @@
     sec.scrollIntoView({ block: 'start' });
     const tel = $('#calc-tel');
     if (fine()) {
-      const over = tel.getBoundingClientRect().bottom + 76 - innerHeight;
+      const over = tel.getBoundingClientRect().bottom + 36 - innerHeight;
       if (over > 0) scrollBy(0, over);
       tel.focus({ preventScroll: true });
     }
@@ -303,7 +396,7 @@
       busy(btn, true);
       try {
         await send({ phone: pretty(phone), name: '', service: '', company: $('[name=company]', cb).value });
-        cb.innerHTML = '<div class="done"><h3 tabindex="-1">Заявка у Виктора и Сергея</h3><p>Перезвоним на <b class="num"></b>.</p></div>';
+        cb.innerHTML = '<div class="done"><h3 tabindex="-1">Заявка у нас</h3><p>Виктор или Сергей перезвонит на <b class="num"></b>.</p></div>';
         $('b', cb).textContent = pretty(phone);
         $('h3', cb).focus({ preventScroll: true });
       } catch (err) {
